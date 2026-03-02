@@ -1,0 +1,90 @@
+{
+  "name": "terminal-error-sound-alert",
+  "displayName": "Terminal Error Sound Alert",
+  "description": "Play a random custom sound when terminal commands fail.",
+  "version": "0.0.2",
+  "publisher": "Sushant121280",
+  "icon": "assets/icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "vscode-extension",
+    "visual-studio-code",
+    "terminal",
+    "error",
+    "sound",
+    "alert",
+    "notification",
+    "error-alert",
+    "sound-alert",
+    "audio-notification",
+    "developer-tools",
+    "productivity",
+    "javascript",
+    "open-source"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:terminalErrorSoundAlert.testSound"
+  ],
+  "main": "src/extension.js",
+  "files": [
+    "src/**",
+    "audio/**",
+    "assets/icon.png",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE*",
+    "package.json"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "terminalErrorSoundAlert.testSound",
+        "title": "Terminal Error Sound Alert: Test Sound"
+      }
+    ],
+    "configuration": {
+      "title": "Terminal Error Sound Alert",
+      "properties": {
+        "terminalErrorSoundAlert.audioFilePaths": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "description": "Optional absolute file paths for additional sound files. One sound is selected randomly when triggered."
+        },
+        "terminalErrorSoundAlert.audioFilePath": {
+          "type": "string",
+          "default": "",
+          "description": "Deprecated fallback: single absolute audio file path. Use terminalErrorSoundAlert.audioFilePaths instead."
+        },
+        "terminalErrorSoundAlert.debounceMs": {
+          "type": "number",
+          "default": 2000,
+          "minimum": 0,
+          "description": "Minimum time between sounds in milliseconds."
+        },
+        "terminalErrorSoundAlert.useShellExitCode": {
+          "type": "boolean",
+          "default": true,
+          "description": "Also trigger sound when terminal shell execution exits with a non-zero code."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "lint": "echo 'No lint configured'",
+    "test": "echo 'No tests configured'",
+    "package": "npx @vscode/vsce package --no-dependencies --allow-missing-repository --allow-unused-files-pattern",
+    "publish": "npx @vscode/vsce publish --no-dependencies --allow-missing-repository --allow-unused-files-pattern"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^2.26.0"
+  }
+}
